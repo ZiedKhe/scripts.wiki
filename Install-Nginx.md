@@ -17,7 +17,7 @@
     sudo openssl req -new -key server.key -out server.csr
     sudo openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 
-### Create Nginx server block (Warning: _adapt your_server_here.com_)
+### Create Nginx server block (Warning: adapt _your_server_here.com_)
 
     sudo vim /etc/nginx/sites-available/_your_server_here.com_
 
