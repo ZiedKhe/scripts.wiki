@@ -2,6 +2,7 @@
 
     sudo apt-get update
     sudo apt-get upgrade -y
+
 ## Install and Configure Nginx
 
     sudo apt-get install nginx
@@ -18,16 +19,16 @@
 
 ### Create Nginx server block
 
-    sudo vim /etc/nginx/sites-available/sandbox-odoo.cooplalouve.fr
+    sudo vim /etc/nginx/sites-available/your_server_here.com
 
-
+Copy Paste the following content (Warning: adapt 
     upstream oddo {
         server 127.0.0.1:8069;
     }
 
     server {
         listen      443 default;
-        server_name sandbox-cooplalouve.fr;
+        server_name your_server_here.com;
 
         access_log  /var/log/nginx/oddo.access.log;
         error_log   /var/log/nginx/oddo.error.log;
@@ -65,7 +66,7 @@
 
     server {
         listen      80;
-        server_name sandbox-odoo.cooplalouve.fr;
+        server_name your_server_here.com;
 
         add_header Strict-Transport-Security max-age=2592000;
         rewrite ^/.*$ https://$host$request_uri? permanent;
@@ -73,5 +74,5 @@
 
 ## Activate the server 
 
-    sudo ln -s /etc/nginx/sites-available/sandbox-odoo.cooplalouve.fr /etc/nginx/sites-enabled/sandbox-odoo.cooplalouve.fr
+    sudo ln -s /etc/nginx/sites-available/your_server_here.com /etc/nginx/sites-enabled/your_server_here.com
     sudo /etc/init.d/nginx restart
