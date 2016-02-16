@@ -1,7 +1,27 @@
+## Sources & References: 
+* `https://letsencrypt.readthedocs.org/en/latest/`
+* `https://www.rosehosting.com/blog/install-odoo-formerly-openerp-with-nginx-on-an-ubuntu-vps/`
+* `https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04`
+
+***
+
 ## Update/Upgrade your server:
 
     sudo apt-get update
     sudo apt-get upgrade -y
+
+## Install "Let's Encrypt" and generate certificates
+
+    sudo apt-get -y install git bc
+    sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
+
+### Obtain a certificate
+
+    sudo service nginx stop
+    cd /opt/letsencrypt
+    ./letsencrypt-auto certonly --standalone
+ 
+During the process you will be asked to specify an email, agree with Terms, and enter your Domain name ...
 
 ## Install and Configure Nginx
 
@@ -36,13 +56,13 @@ Copy Paste the following content (Warning: _adapt your_server_here.com_)
         error_log   /var/log/nginx/oddo.error.log;
 
         ssl on;
-        ssl_certificate     /etc/nginx/ssl/server.crt;
-        ssl_certificate_key /etc/nginx/ssl/server.key;
+        ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
         keepalive_timeout   60;
 
-        ssl_ciphers             HIGH:!ADH:!MD5;
-        ssl_protocols           SSLv3 TLSv1;
+        ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
         ssl_prefer_server_ciphers on;
+        ssl_ciphers 'EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH';
 
         proxy_buffers 16 64k;
         proxy_buffer_size 128k;
@@ -78,3 +98,7 @@ Copy Paste the following content (Warning: _adapt your_server_here.com_)
 
     sudo ln -s /etc/nginx/sites-available/_your_server_here.com_ /etc/nginx/sites-enabled/_your_server_here.com_
     sudo /etc/init.d/nginx restart
+
+## Bonus: Auto renewal of your "Let's Encrypt" certificates
+
+.... check step 4 @ https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04
