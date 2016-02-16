@@ -1,5 +1,7 @@
 ## Update/Upgrade your server:
 
+    sudo apt-get update
+    sudo apt-get upgrade -y
 ## Install and Configure Nginx
 
     sudo apt-get install nginx
