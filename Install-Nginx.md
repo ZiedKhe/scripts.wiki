@@ -17,18 +17,19 @@
     sudo openssl req -new -key server.key -out server.csr
     sudo openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
 
-### Create Nginx server block
+### Create Nginx server block (Warning: _adapt your_server_here.com_)
 
-    sudo vim /etc/nginx/sites-available/your_server_here.com
+    sudo vim /etc/nginx/sites-available/_your_server_here.com_
 
-Copy Paste the following content (Warning: adapt 
+Copy Paste the following content (Warning: _adapt your_server_here.com_)
+    
     upstream oddo {
         server 127.0.0.1:8069;
     }
 
     server {
         listen      443 default;
-        server_name your_server_here.com;
+        server_name _your_server_here.com_;
 
         access_log  /var/log/nginx/oddo.access.log;
         error_log   /var/log/nginx/oddo.error.log;
@@ -66,7 +67,7 @@ Copy Paste the following content (Warning: adapt
 
     server {
         listen      80;
-        server_name your_server_here.com;
+        server_name _your_server_here.com_;
 
         add_header Strict-Transport-Security max-age=2592000;
         rewrite ^/.*$ https://$host$request_uri? permanent;
@@ -74,5 +75,5 @@ Copy Paste the following content (Warning: adapt
 
 ## Activate the server 
 
-    sudo ln -s /etc/nginx/sites-available/your_server_here.com /etc/nginx/sites-enabled/your_server_here.com
+    sudo ln -s /etc/nginx/sites-available/_your_server_here.com_ /etc/nginx/sites-enabled/_your_server_here.com_
     sudo /etc/init.d/nginx restart
