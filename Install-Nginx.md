@@ -20,56 +20,56 @@
 
     sudo vim /etc/nginx/sites-available/sandbox-odoo.cooplalouve.fr
 
-upstream oddo {
-    server 127.0.0.1:8069;
-}
 
-server {
-    listen      443 default;
-    server_name sandbox-cooplalouve.fr;
-
-    access_log  /var/log/nginx/oddo.access.log;
-    error_log   /var/log/nginx/oddo.error.log;
-
-    ssl on;
-    ssl_certificate     /etc/nginx/ssl/server.crt;
-    ssl_certificate_key /etc/nginx/ssl/server.key;
-    keepalive_timeout   60;
-
-    ssl_ciphers             HIGH:!ADH:!MD5;
-    ssl_protocols           SSLv3 TLSv1;
-    ssl_prefer_server_ciphers on;
-
-    proxy_buffers 16 64k;
-    proxy_buffer_size 128k;
-
-    location / {
-        proxy_pass  http://oddo;
-        proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
-        proxy_redirect off;
-
-        proxy_set_header    Host            $host;
-        proxy_set_header    X-Real-IP       $remote_addr;
-        proxy_set_header    X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header    X-Forwarded-Proto https;
+    upstream oddo {
+        server 127.0.0.1:8069;
     }
 
-    location ~* /web/static/ {
-        proxy_cache_valid 200 60m;
-        proxy_buffering on;
-        expires 864000;
-        proxy_pass http://oddo;
+    server {
+        listen      443 default;
+        server_name sandbox-cooplalouve.fr;
+
+        access_log  /var/log/nginx/oddo.access.log;
+        error_log   /var/log/nginx/oddo.error.log;
+
+        ssl on;
+        ssl_certificate     /etc/nginx/ssl/server.crt;
+        ssl_certificate_key /etc/nginx/ssl/server.key;
+        keepalive_timeout   60;
+
+        ssl_ciphers             HIGH:!ADH:!MD5;
+        ssl_protocols           SSLv3 TLSv1;
+        ssl_prefer_server_ciphers on;
+
+        proxy_buffers 16 64k;
+        proxy_buffer_size 128k;
+
+        location / {
+            proxy_pass  http://oddo;
+            proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
+            proxy_redirect off;
+
+            proxy_set_header    Host            $host;
+            proxy_set_header    X-Real-IP       $remote_addr;
+            proxy_set_header    X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header    X-Forwarded-Proto https;
+        }
+
+        location ~* /web/static/ {
+            proxy_cache_valid 200 60m;
+            proxy_buffering on;
+            expires 864000;
+            proxy_pass http://oddo;
+        }
     }
-}
 
-server {
-    listen      80;
-    server_name sandbox-odoo.cooplalouve.fr;
+    server {
+        listen      80;
+        server_name sandbox-odoo.cooplalouve.fr;
 
-    add_header Strict-Transport-Security max-age=2592000;
-    rewrite ^/.*$ https://$host$request_uri? permanent;
-}
-
+        add_header Strict-Transport-Security max-age=2592000;
+        rewrite ^/.*$ https://$host$request_uri? permanent;
+    }
 
 ## Activate the server 
 
