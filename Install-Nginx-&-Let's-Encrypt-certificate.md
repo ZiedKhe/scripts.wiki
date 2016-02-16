@@ -1,7 +1,7 @@
 ## Sources & References: 
-* `https://letsencrypt.readthedocs.org/en/latest/`
-* `https://www.rosehosting.com/blog/install-odoo-formerly-openerp-with-nginx-on-an-ubuntu-vps/`
-* `https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04`
+* [ReadTheDocs : Let's Encrypt](https://letsencrypt.readthedocs.org/en/latest/)
+* [Install Nginx for Odoo](https://www.rosehosting.com/blog/install-odoo-formerly-openerp-with-nginx-on-an-ubuntu-vps/)
+* [Let's Encrypt on Nginx](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04)
 
 ***
 
