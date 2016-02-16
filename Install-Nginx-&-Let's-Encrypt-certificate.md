@@ -15,7 +15,7 @@
     sudo apt-get -y install git bc
     sudo git clone https://github.com/letsencrypt/letsencrypt /opt/letsencrypt
 
-### Obtain a certificate
+### Get a certificate
 
     sudo service nginx stop
     cd /opt/letsencrypt
