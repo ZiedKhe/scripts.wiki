@@ -41,7 +41,7 @@ Domain Name : enter the corresponding Domain for your server _(i.e. dev-odoo.coo
 ### Create Nginx server block 
 **(Warning: adapt _your_server_here.com_)**
 
-    sudo vim /etc/nginx/sites-available/_your_server_here.com_
+    sudo nano /etc/nginx/sites-available/_your_server_here.com_
 
 Copy Paste the following content (Warning: _adapt your_server_here.com_)
     
