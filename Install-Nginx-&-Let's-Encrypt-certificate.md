@@ -21,7 +21,8 @@
     cd /opt/letsencrypt
     ./letsencrypt-auto certonly --standalone
  
-During the process you will be asked to specify an email, agree with Terms, and enter your Domain name ...
+During the process you will be asked to specify an email, agree with Terms, and enter your Domain name.
+Domain Name : enter the corresponding Domain for your server _(i.e. dev-odoo.cooplalouve.fr)_
 
 ## Install and Configure Nginx
 
