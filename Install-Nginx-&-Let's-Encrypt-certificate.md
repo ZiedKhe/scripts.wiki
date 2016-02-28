@@ -57,8 +57,8 @@ Copy Paste the following content (Warning: _adapt your_server_here.com_)
         error_log   /var/log/nginx/oddo.error.log;
 
         ssl on;
-        ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
-        ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+        ssl_certificate /etc/letsencrypt/live/_your_server_here.com_/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/_your_server_here.com_/privkey.pem;
         keepalive_timeout   60;
 
         ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
