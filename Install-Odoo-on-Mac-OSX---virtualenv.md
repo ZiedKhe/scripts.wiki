@@ -3,6 +3,10 @@
 
     virtualenv Odoo9
     source Odoo9/bin/activate
+
+_To make sure that you use Python 2_
+    _virtualenv -p /usr/bin/python2.7 ~/.virtualenvs/odoo-louve/_
+
     git clone https://github.com/odoo/odoo.git
     pip install lxml
     python odoo.py
