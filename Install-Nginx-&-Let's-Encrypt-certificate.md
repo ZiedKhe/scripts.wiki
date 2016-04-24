@@ -103,16 +103,20 @@ Copy Paste the following content (Warning: _adapt your_server_here.com_)
 ## Bonus: Auto renewal of your "Let's Encrypt" certificates
 
 To trigger the renewal manually : 
+
     /opt/letsencrypt/letsencrypt-auto renew
 
-You can add it to the cron : 
+You can add it to the cron :
+ 
     sudo crontab -e
 
 And for example add these lines at the end of the file to try to renew the certificate once a week @2.30am: 
+
     30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew >> /var/log/letsencrypt/le-renew.log
     40 2 * * 1 /etc/init.d/nginx reload
 
 Hint : to display the expiration date  
+
     ssl-cert-check -c /etc/letsencrypt/live/_<yourdomainnamehere>_/cert.pem 
 
 .... check step 4 @ https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04
